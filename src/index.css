@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #FF4D8D;
+  --secondary: #FFB6C1;
+  --accent: #FF1493;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-outfit overflow-x-hidden selection:bg-primary/30 transition-colors duration-500;
+  }
+
+  html.dark body {
+    @apply bg-black text-white selection:bg-primary/50;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-playfair;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10;
+  }
+
+  .premium-card {
+    @apply bg-white dark:bg-gray-900 rounded-[2.5rem] p-8 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] border border-gray-100 dark:border-gray-800;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-8 py-4 rounded-2xl font-black transition-all duration-300 hover:bg-primary/90 hover:scale-105 active:scale-95 shadow-lg shadow-primary/20 hover:shadow-primary/40;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-8 py-4 rounded-2xl font-black transition-all duration-300 hover:bg-primary hover:text-white hover:scale-105 active:scale-95;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-50 dark:bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full border-4 border-transparent bg-clip-content hover:bg-primary/50 transition-all;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
